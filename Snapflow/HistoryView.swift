@@ -3,6 +3,7 @@ import SwiftUI
 struct HistoryView: View {
     @ObservedObject var store: HistoryStore
     @State private var pendingDeletion: HistoryItem?
+    @State private var selectedItem: HistoryItem?
 
     private let columns = [
         GridItem(.adaptive(minimum: 145), spacing: 14)
@@ -21,27 +22,22 @@ struct HistoryView: View {
                     LazyVGrid(columns: columns, spacing: 14) {
                         ForEach(store.items) { item in
                             ZStack(alignment: .topTrailing) {
-                                NavigationLink {
-                                    historyDetail(item)
-                                } label: {
-                                    historyCard(item)
-                                }
-                                .buttonStyle(.plain)
-                                .contextMenu {
-                                    deleteButton(for: item)
-                                }
+                                historyCard(item)
+                                    .contentShape(Rectangle())
+                                    .onTapGesture {
+                                        selectedItem = item
+                                    }
+                                    .onLongPressGesture(minimumDuration: 0.5) {
+                                        pendingDeletion = item
+                                    }
+                                    .accessibilityAddTraits(.isButton)
+                                    .accessibilityAction {
+                                        selectedItem = item
+                                    }
 
-                                Menu {
-                                    deleteButton(for: item)
-                                } label: {
-                                    Image(systemName: "ellipsis")
-                                        .font(.headline)
-                                        .frame(width: 36, height: 36)
-                                        .background(.regularMaterial, in: Circle())
-                                }
-                                .accessibilityLabel("More Actions")
-                                .padding(8)
+                                historyMenu(for: item)
                             }
+                            .id(item.id)
                         }
                     }
                     .padding(16)
@@ -49,13 +45,15 @@ struct HistoryView: View {
             }
         }
         .navigationTitle("Recent")
-        .confirmationDialog(
+        .navigationDestination(item: $selectedItem) { item in
+            historyDetail(item)
+        }
+        .alert(
             "Delete this long image?",
             isPresented: Binding(
                 get: { pendingDeletion != nil },
                 set: { if !$0 { pendingDeletion = nil } }
-            ),
-            titleVisibility: .visible
+            )
         ) {
             Button("Delete", role: .destructive) {
                 if let item = pendingDeletion { store.delete(item) }
@@ -69,6 +67,22 @@ struct HistoryView: View {
         Button("Delete", systemImage: "trash", role: .destructive) {
             pendingDeletion = item
         }
+    }
+
+    private func historyMenu(for item: HistoryItem) -> some View {
+        Menu {
+            deleteButton(for: item)
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(.headline)
+                .frame(width: 44, height: 44)
+                .contentShape(Circle())
+                .background(.regularMaterial, in: Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("More Actions")
+        .padding(6)
+        .zIndex(1)
     }
 
     private func historyCard(_ item: HistoryItem) -> some View {

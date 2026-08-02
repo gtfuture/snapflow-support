@@ -12,6 +12,7 @@ final class ScrollSessionReader: ObservableObject {
         let status: String
         let duration: Double
         let createdAt: Date
+        let message: String?
     }
 
     /// Must match the ScreenCaptureExtension app group identifier.
@@ -67,19 +68,23 @@ final class ScrollSessionReader: ObservableObject {
         guard let url = sessionURL else { return }
         let mp4 = url.appendingPathComponent("session.mp4")
         let done = url.appendingPathComponent("done.txt")
-        isComplete = fileManager.fileExists(atPath: done.path)
+        let completed = fileManager.fileExists(atPath: done.path)
         movieURL = fileManager.fileExists(atPath: mp4.path) ? mp4 : nil
 
-        if isComplete, sessionInfo == nil {
+        // Read metadata before publishing completion. HomeView reacts to
+        // isComplete immediately and needs the status/message in that turn.
+        if completed, sessionInfo == nil {
             let jsonURL = url.appendingPathComponent("session.json")
             if let data = try? Data(contentsOf: jsonURL),
                let raw = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
                 sessionInfo = SessionInfo(
                     status: raw["status"] as? String ?? "finished",
                     duration: raw["duration"] as? Double ?? 0,
-                    createdAt: Date()
+                    createdAt: Date(),
+                    message: raw["message"] as? String
                 )
             }
         }
+        isComplete = completed
     }
 }

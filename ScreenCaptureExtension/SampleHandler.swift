@@ -4,7 +4,7 @@ import UserNotifications
 /// Broadcast Upload Extension that records the ReplayKit screen feed into an
 /// MP4 in the App Group container. Frame extraction and stitching happen later
 /// in the main app.
-final class SampleHandler: RPBroadcastSampleHandler {
+final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
 
     private var sessionDuration: Double = 0
     private var started = false
@@ -51,8 +51,12 @@ final class SampleHandler: RPBroadcastSampleHandler {
             finishBroadcastGracefully()
             return
         }
-        ScreenRecorder.shared.finish { [weak self] in
-            self?.writeMetadata()
+        ScreenRecorder.shared.finish { [weak self] errorMessage in
+            if let errorMessage {
+                SessionStore.shared.failSession(message: errorMessage)
+            } else {
+                self?.writeMetadata()
+            }
         }
     }
 

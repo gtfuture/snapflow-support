@@ -17,8 +17,8 @@ final class SessionStore {
     nonisolated(unsafe) static let shared = SessionStore()
 
     /// The App Group identifier shared between the main app and this extension.
-    nonisolated(unsafe) static let appGroupIdentifier = "group.com.hanseas.snapflow"
-    nonisolated(unsafe) static let sessionDirectoryName = "ScrollSession"
+    static let appGroupIdentifier = "group.com.hanseas.snapflow"
+    static let sessionDirectoryName = "ScrollSession"
 
     private let fileManager = FileManager.default
 
@@ -64,6 +64,15 @@ final class SessionStore {
             createdAt: Date()
         )
         if let data = try? JSONEncoder().encode(session) {
+            try? data.write(to: url.appendingPathComponent("session.json"))
+        }
+        try? Data().write(to: url.appendingPathComponent("done.txt"))
+    }
+
+    func failSession(message: String) {
+        guard let url = sessionURL else { return }
+        let payload = ["status": "failed", "message": message]
+        if let data = try? JSONSerialization.data(withJSONObject: payload) {
             try? data.write(to: url.appendingPathComponent("session.json"))
         }
         try? Data().write(to: url.appendingPathComponent("done.txt"))

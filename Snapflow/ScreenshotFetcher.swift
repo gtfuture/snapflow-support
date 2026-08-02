@@ -23,10 +23,9 @@ extension ScreenshotFetcher {
         PHPhotoLibrary.authorizationStatus(for: .readWrite)
     }
 
-    static func recentScreenshots(limit: Int = 20) async -> [UIImage] {
+    static func recentScreenshots(within seconds: TimeInterval = 30, limit: Int = 20) async -> [UIImage] {
         let status = await requestAuthorization()
         guard status == .authorized || status == .limited else { return [] }
-        let scale = await UIScreen.main.scale
 
         return await Task.detached(priority: .userInitiated) {
             let options = PHFetchOptions()
@@ -38,16 +37,19 @@ extension ScreenshotFetcher {
             )
 
             let assets = PHAsset.fetchAssets(with: .image, options: options)
+            let recentAssets = contiguousScreenshotAssets(from: assets, within: seconds)
             var results: [UIImage] = []
             let imageManager = PHImageManager.default()
             let requestOptions = PHImageRequestOptions()
             requestOptions.deliveryMode = .highQualityFormat
+            requestOptions.resizeMode = .exact
             requestOptions.isSynchronous = true
+            requestOptions.isNetworkAccessAllowed = true
 
-            assets.enumerateObjects { asset, _, _ in
+            for asset in recentAssets.reversed() {
                 let targetSize = CGSize(
-                    width: CGFloat(asset.pixelWidth) / scale,
-                    height: CGFloat(asset.pixelHeight) / scale
+                    width: CGFloat(asset.pixelWidth),
+                    height: CGFloat(asset.pixelHeight)
                 )
                 imageManager.requestImage(
                     for: asset,
@@ -61,14 +63,17 @@ extension ScreenshotFetcher {
                 }
             }
 
-            return results.reversed()
+            return results
         }.value
     }
 
-    static func detectBurst(within seconds: TimeInterval = 10, limit: Int = 20) async -> [UIImage]? {
+    static func detectBurst(
+        within seconds: TimeInterval = 30,
+        latestWithin maximumAge: TimeInterval = 5 * 60,
+        limit: Int = 20
+    ) async -> [UIImage]? {
         let status = currentAuthorization
         guard status == .authorized || status == .limited else { return nil }
-        let scale = await UIScreen.main.scale
 
         return await Task.detached(priority: .userInitiated) {
             let options = PHFetchOptions()
@@ -80,30 +85,23 @@ extension ScreenshotFetcher {
             )
 
             let assets = PHAsset.fetchAssets(with: .image, options: options)
-            guard assets.count >= 2 else { return nil }
-
-            let mostRecent = assets[0]
-            let oldest = assets[assets.count - 1]
-
-            guard let recentDate = mostRecent.creationDate,
-                  let oldestDate = oldest.creationDate else { return nil }
-
-            let gap = recentDate.timeIntervalSince(oldestDate)
-            guard gap <= seconds else { return nil }
-
-            let burstAssets = (0 ..< assets.count).compactMap { assets[$0] }
+            guard let latestDate = assets.firstObject?.creationDate,
+                  Date().timeIntervalSince(latestDate) <= maximumAge else { return nil }
+            let burstAssets = contiguousScreenshotAssets(from: assets, within: seconds)
             guard burstAssets.count >= 2 else { return nil }
 
             var results: [UIImage] = []
             let imageManager = PHImageManager.default()
             let requestOptions = PHImageRequestOptions()
             requestOptions.deliveryMode = .highQualityFormat
+            requestOptions.resizeMode = .exact
             requestOptions.isSynchronous = true
+            requestOptions.isNetworkAccessAllowed = true
 
             for asset in burstAssets.reversed() {
                 let targetSize = CGSize(
-                    width: CGFloat(asset.pixelWidth) / scale,
-                    height: CGFloat(asset.pixelHeight) / scale
+                    width: CGFloat(asset.pixelWidth),
+                    height: CGFloat(asset.pixelHeight)
                 )
                 imageManager.requestImage(
                     for: asset,
@@ -119,5 +117,25 @@ extension ScreenshotFetcher {
 
             return results.count >= 2 ? results : nil
         }.value
+    }
+
+    /// Returns the newest contiguous group. Assets must be sorted newest first.
+    /// The group ends as soon as two adjacent screenshots are farther apart.
+    private static func contiguousScreenshotAssets(
+        from assets: PHFetchResult<PHAsset>,
+        within seconds: TimeInterval
+    ) -> [PHAsset] {
+        guard assets.count > 0 else { return [] }
+
+        var result = [assets[0]]
+        for index in 1 ..< assets.count {
+            let newer = assets[index - 1]
+            let older = assets[index]
+            guard let newerDate = newer.creationDate,
+                  let olderDate = older.creationDate,
+                  newerDate.timeIntervalSince(olderDate) <= seconds else { break }
+            result.append(older)
+        }
+        return result
     }
 }

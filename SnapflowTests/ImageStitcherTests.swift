@@ -74,6 +74,20 @@ final class ImageStitcherTests: XCTestCase {
         XCTAssertEqual(result.cgImage?.height, 300)
     }
 
+    func testStitchFindsFixedFooterAcrossMinorBottomEdgeDifferences() throws {
+        let source = stripedImage(width: 80, height: 300)
+        let first = imageWithFooter(crop(source, y: 0, height: 200), footerHeight: 20)
+        let second = imageWithFooter(
+            crop(source, y: 120, height: 180),
+            footerHeight: 20,
+            bottomEdgeColor: .lightGray
+        )
+
+        let result = try ImageStitcher.stitch([first, second])
+
+        XCTAssertEqual(result.cgImage?.height, 300)
+    }
+
     func testOrdersShuffledContinuousScreenshots() throws {
         let source = stripedImage(width: 80, height: 420)
         let first = crop(source, y: 0, height: 200)
@@ -120,7 +134,11 @@ final class ImageStitcherTests: XCTestCase {
         UIImage(cgImage: image.cgImage!.cropping(to: CGRect(x: 0, y: y, width: image.cgImage!.width, height: height))!)
     }
 
-    private func imageWithFooter(_ image: UIImage, footerHeight: Int) -> UIImage {
+    private func imageWithFooter(
+        _ image: UIImage,
+        footerHeight: Int,
+        bottomEdgeColor: UIColor? = nil
+    ) -> UIImage {
         UIGraphicsImageRenderer(
             size: CGSize(width: image.size.width, height: image.size.height + CGFloat(footerHeight)),
             format: pixelFormat()
@@ -134,6 +152,12 @@ final class ImageStitcherTests: XCTestCase {
             context.fill(
                 CGRect(x: 8, y: image.size.height + 5, width: image.size.width - 16, height: 10)
             )
+            if let bottomEdgeColor {
+                bottomEdgeColor.setFill()
+                context.fill(
+                    CGRect(x: 0, y: image.size.height + CGFloat(footerHeight - 2), width: image.size.width, height: 2)
+                )
+            }
         }
     }
 

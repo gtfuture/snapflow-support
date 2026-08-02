@@ -10,7 +10,7 @@ enum NotificationManager {
 
     /// Requests authorization (called when the user starts the first scroll).
     static func requestAuthorization() async {
-        try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
+        _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
     }
 
     /// Registers the notification category once at launch.

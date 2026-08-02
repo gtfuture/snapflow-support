@@ -21,7 +21,7 @@
 		<key>NSExtensionAttributes</key>
 		<dict>
 			<key>RPBroadcastProcessMode</key>
-			<string>SampleBuffer</string>
+			<string>RPBroadcastProcessModeSampleBuffer</string>
 		</dict>
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.broadcast-services-upload</string>

@@ -133,9 +133,10 @@ struct ZoomableImageView: UIViewRepresentable {
 }
 
 final class ZoomingScrollView: UIScrollView, UIScrollViewDelegate {
-    private let preview = UIImageView()
+    private let preview = UIView()
     private var currentImage: UIImage?
     private var didSetInitialZoom = false
+    private let tileHeight = 4096
 
     init(image: UIImage) {
         super.init(frame: .zero)
@@ -143,7 +144,7 @@ final class ZoomingScrollView: UIScrollView, UIScrollViewDelegate {
         backgroundColor = .black
         showsHorizontalScrollIndicator = false
         contentInsetAdjustmentBehavior = .never
-        preview.contentMode = .scaleAspectFit
+        preview.clipsToBounds = true
         addSubview(preview)
         setImage(image)
 
@@ -172,9 +173,31 @@ final class ZoomingScrollView: UIScrollView, UIScrollViewDelegate {
     func setImage(_ image: UIImage) {
         guard currentImage !== image else { return }
         currentImage = image
-        preview.image = image
+        rebuildTiles(for: image)
         didSetInitialZoom = false
         setNeedsLayout()
+    }
+
+    private func rebuildTiles(for image: UIImage) {
+        preview.subviews.forEach { $0.removeFromSuperview() }
+        guard let source = image.cgImage else { return }
+
+        let scale = image.scale
+        for pixelY in stride(from: 0, to: source.height, by: tileHeight) {
+            let height = min(tileHeight, source.height - pixelY)
+            let rect = CGRect(x: 0, y: pixelY, width: source.width, height: height)
+            guard let cropped = source.cropping(to: rect) else { continue }
+
+            let tile = UIImageView(image: UIImage(cgImage: cropped, scale: scale, orientation: .up))
+            tile.contentMode = .scaleToFill
+            tile.frame = CGRect(
+                x: 0,
+                y: CGFloat(pixelY) / scale,
+                width: CGFloat(source.width) / scale,
+                height: CGFloat(height) / scale
+            )
+            preview.addSubview(tile)
+        }
     }
 
     func viewForZooming(in scrollView: UIScrollView) -> UIView? { preview }

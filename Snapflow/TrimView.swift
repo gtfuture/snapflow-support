@@ -79,15 +79,19 @@ struct TrimView: View {
             forInterval: CMTime(seconds: 0.05, preferredTimescale: 600),
             queue: .main
         ) { time in
-            currentTime = time.seconds
+            Task { @MainActor in
+                currentTime = time.seconds
+            }
         }
         NotificationCenter.default.addObserver(
             forName: .AVPlayerItemDidPlayToEndTime,
             object: nil,
             queue: .main
         ) { _ in
-            isPlaying = false
-            player.seek(to: CMTime(seconds: startTime, preferredTimescale: 600))
+            Task { @MainActor in
+                isPlaying = false
+                player.seek(to: CMTime(seconds: startTime, preferredTimescale: 600))
+            }
         }
     }
 
@@ -215,7 +219,9 @@ struct TrimView: View {
             if result.frames.count >= 2 {
                 onComplete(result.frames)
             } else {
-                errorMessage = "Not enough frames in the selected range. Please widen the trim."
+                errorMessage = AppLanguage.localize(
+                    "Not enough frames in the selected range. Please widen the trim."
+                )
             }
         }
     }

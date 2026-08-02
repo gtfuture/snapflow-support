@@ -138,39 +138,58 @@ enum ImageStitcher {
         let sampleHeights = normalized.map { $0.height * sampleWidth / $0.width }
         let minSampleHeight = sampleHeights.min() ?? 0
 
-        var headerRows = 0
         let maxCheck = minSampleHeight / 3
-        for y in 0..<maxCheck {
-            if !allRowsSimilar(
-                sample,
-                sampleHeights: sampleHeights,
-                offset: y,
-                edge: .top,
-                width: sampleWidth
-            ) {
-                break
-            }
-            headerRows = y + 1
-        }
-
-        var footerRows = 0
-        for offset in 0..<maxCheck {
-            if !allRowsSimilar(
-                sample,
-                sampleHeights: sampleHeights,
-                offset: offset,
-                edge: .bottom,
-                width: sampleWidth
-            ) {
-                break
-            }
-            footerRows = offset + 1
-        }
+        let headerRows = persistentRows(
+            sample,
+            sampleHeights: sampleHeights,
+            edge: .top,
+            width: sampleWidth,
+            maxCheck: maxCheck
+        )
+        let footerRows = persistentRows(
+            sample,
+            sampleHeights: sampleHeights,
+            edge: .bottom,
+            width: sampleWidth,
+            maxCheck: maxCheck
+        )
 
         return (
             min(normalized[0].height, headerRows * normalized[0].width / sampleWidth),
             min(normalized[0].height, footerRows * normalized[0].width / sampleWidth)
         )
+    }
+
+    private static func persistentRows(
+        _ samples: [[UInt8]],
+        sampleHeights: [Int],
+        edge: VerticalEdge,
+        width: Int,
+        maxCheck: Int
+    ) -> Int {
+        // System bars and translucent toolbars can differ by a few scanlines
+        // between screenshots. Keep scanning across a short mismatch instead
+        // of treating the first different pixel row as the end of fixed UI.
+        let mismatchTolerance = max(2, width / 20)
+        var persistentRows = 0
+        var mismatchRun = 0
+
+        for offset in 0..<maxCheck {
+            if allRowsSimilar(
+                samples,
+                sampleHeights: sampleHeights,
+                offset: offset,
+                edge: edge,
+                width: width
+            ) {
+                persistentRows = offset + 1
+                mismatchRun = 0
+            } else {
+                mismatchRun += 1
+                if mismatchRun > mismatchTolerance { break }
+            }
+        }
+        return persistentRows
     }
 
     private static func allRowsSimilar(
@@ -198,7 +217,7 @@ enum ImageStitcher {
             let targetRow = rows[idx]
             guard targetRow >= 0, targetRow * width + width <= samples[idx].count else { return false }
             let diff = rowDifference(first, samples[idx], row: firstRow, row2: targetRow, width: width)
-            if diff > 12 { return false }
+            if diff > 18 { return false }
         }
         return true
     }

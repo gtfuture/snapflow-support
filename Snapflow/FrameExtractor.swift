@@ -40,32 +40,46 @@ enum FrameExtractor {
         progress: @MainActor @escaping (Double) -> Void = { _ in }
     ) async -> Result {
         let asset = AVURLAsset(url: url)
-        let duration = min(asset.duration.seconds, range.upperBound) - max(0, range.lowerBound)
+        let assetDuration = (try? await asset.load(.duration).seconds) ?? 0
+        let duration = min(assetDuration, range.upperBound) - max(0, range.lowerBound)
         guard duration > 0.3 else { return Result(frames: [], gapWarning: false) }
 
         // 1. Generate candidate frames at a fine interval.
-        let candidates = await generateCandidates(from: asset, in: range, progress: progress)
+        let candidates = await generateCandidates(
+            from: asset,
+            duration: assetDuration,
+            in: range,
+            progress: progress
+        )
         guard candidates.count >= 2 else { return Result(frames: candidates, gapWarning: false) }
 
         // 2. Filter blurry / fast-moving frames, keeping the sharpest.
-        let sharp = filterSharp(candidates)
+        let sharpCandidates = filterSharp(candidates)
+        let framesForSelection = sharpCandidates.count >= 2
+            ? sharpCandidates
+            : candidates
 
         // 3. Overlap-coverage driven selection.
-        let selected = selectWithOverlap(sharp)
+        let selected = selectWithOverlap(framesForSelection)
 
         // 4. Always keep the first and last clear frame of the range.
-        return Result(frames: finalize(selected), gapWarning: false)
+        let finalized = finalize(selected)
+        return Result(
+            frames: finalized.count >= 2 ? finalized : candidates,
+            gapWarning: false
+        )
     }
 
     // MARK: - Candidate generation
 
     private static func generateCandidates(
         from asset: AVAsset,
+        duration: Double,
         in range: ClosedRange<Double>,
         progress: @MainActor (Double) -> Void
     ) async -> [UIImage] {
         let start = max(0, range.lowerBound)
-        let end = min(asset.duration.seconds, range.upperBound)
+        let end = min(duration, range.upperBound)
         guard end > start else { return [] }
 
         var times: [CMTime] = []
@@ -78,15 +92,17 @@ enum FrameExtractor {
 
         let generator = AVAssetImageGenerator(asset: asset)
         generator.appliesPreferredTrackTransform = true
-        generator.requestedTimeToleranceBefore = .init(seconds: 0.05, preferredTimescale: 600)
-        generator.requestedTimeToleranceAfter = .init(seconds: 0.05, preferredTimescale: 600)
+        // ReplayKit recordings are variable-frame-rate. A 50 ms tolerance can
+        // reject most requested timestamps even though the video is valid.
+        generator.requestedTimeToleranceBefore = .init(seconds: sampleInterval, preferredTimescale: 600)
+        generator.requestedTimeToleranceAfter = .init(seconds: sampleInterval, preferredTimescale: 600)
         generator.maximumSize = CGSize(width: 720, height: 1280)
 
         let total = Double(times.count)
         var frames: [UIImage] = []
         for (index, time) in times.enumerated() {
-            if let cgImage = try? generator.copyCGImage(at: time, actualTime: nil) {
-                frames.append(UIImage(cgImage: cgImage))
+            if let generated = try? await generator.image(at: time) {
+                frames.append(UIImage(cgImage: generated.image))
             }
             await MainActor.run { progress(min(1, Double(index + 1) / total)) }
             if index % 8 == 0 {

@@ -5,14 +5,15 @@ import ReplayKit
 /// Records the ReplayKit video sample stream directly into an MP4 file inside
 /// the App Group container using AVAssetWriter. No decoding is performed here;
 /// the main app handles smart frame extraction from the recorded video.
-final class ScreenRecorder {
+final class ScreenRecorder: @unchecked Sendable {
 
-    nonisolated(unsafe) static let shared = ScreenRecorder()
+    static let shared = ScreenRecorder()
 
     private var writer: AVAssetWriter?
     private var videoInput: AVAssetWriterInput?
     private var writerSessionStarted = false
     private var lastPTS: CMTime = .zero
+    private var failureMessage: String?
 
     private init() {}
 
@@ -33,6 +34,7 @@ final class ScreenRecorder {
         self.writer = writer
         writerSessionStarted = false
         lastPTS = .zero
+        failureMessage = nil
         return true
     }
 
@@ -44,33 +46,60 @@ final class ScreenRecorder {
 
         if !writerSessionStarted {
             guard let formatDescription = sampleBuffer.formatDescription else { return }
+            let dimensions = CMVideoFormatDescriptionGetDimensions(formatDescription)
+            guard dimensions.width > 0, dimensions.height > 0 else { return }
+            let outputSettings: [String: Any] = [
+                AVVideoCodecKey: AVVideoCodecType.h264,
+                AVVideoWidthKey: Int(dimensions.width),
+                AVVideoHeightKey: Int(dimensions.height)
+            ]
+            guard writer.canApply(outputSettings: outputSettings, forMediaType: .video) else {
+                failureMessage = "The device cannot encode this screen size as H.264."
+                return
+            }
             let input = AVAssetWriterInput(
                 mediaType: .video,
-                outputSettings: nil,
+                outputSettings: outputSettings,
                 sourceFormatHint: formatDescription
             )
             input.expectsMediaDataInRealTime = true
+            guard writer.canAdd(input) else {
+                failureMessage = "The video writer rejected the ReplayKit input."
+                return
+            }
             writer.add(input)
             videoInput = input
             writerSessionStarted = writer.startWriting()
-            guard writerSessionStarted else { return }
+            guard writerSessionStarted else {
+                failureMessage = writer.error?.localizedDescription ?? "The video writer could not start."
+                return
+            }
             writer.startSession(atSourceTime: sampleBuffer.presentationTimeStamp)
         }
 
         guard let videoInput, videoInput.isReadyForMoreMediaData else { return }
-        videoInput.append(sampleBuffer)
+        if !videoInput.append(sampleBuffer) {
+            failureMessage = writer.error?.localizedDescription ?? "A captured frame could not be written."
+        }
     }
 
     /// Finishes the recording, then calls the completion handler.
-    func finish(completion: @escaping () -> Void) {
+    func finish(completion: @escaping @Sendable (String?) -> Void) {
         guard let writer, writerSessionStarted else {
-            completion()
+            completion(failureMessage ?? "No video frames were written.")
             return
         }
         videoInput?.markAsFinished()
         writer.finishWriting { [weak self] in
-            self?.cleanup()
-            completion()
+            guard let self else {
+                completion("The video writer ended unexpectedly.")
+                return
+            }
+            let error = self.writer?.status == .completed
+                ? nil
+                : (self.writer?.error?.localizedDescription ?? self.failureMessage ?? "The video could not be finalized.")
+            self.cleanup()
+            completion(error)
         }
     }
 
