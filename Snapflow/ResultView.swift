@@ -13,15 +13,15 @@ struct ResultView: View {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 HStack(spacing: 10) {
                 if showsStartOver {
-                    Button("重新选择", systemImage: "arrow.counterclockwise", action: startOver)
+                    Button("Choose Again", systemImage: "arrow.counterclockwise", action: startOver)
                         .buttonStyle(.bordered)
                 }
 
                 ShareLink(
                     item: ImageTransferable(image: image),
-                    preview: SharePreview("Snapflow 长截图", image: Image(uiImage: image))
+                    preview: SharePreview("Snapflow Long Screenshot", image: Image(uiImage: image))
                 ) {
-                    Label("分享", systemImage: "square.and.arrow.up")
+                    Label("Share", systemImage: "square.and.arrow.up")
                 }
 
                     Button {
@@ -41,7 +41,7 @@ struct ResultView: View {
             .background {
                 Color.black.ignoresSafeArea()
             }
-        .navigationTitle("长图预览")
+        .navigationTitle("Long Image Preview")
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -64,10 +64,10 @@ private enum SaveState {
 
     var title: String {
         switch self {
-        case .ready: "保存到照片"
-        case .saving: "正在保存…"
-        case .saved: "已保存"
-        case .failed: "保存失败，请重试"
+        case .ready: return AppLanguage.localize("Save to Photos")
+        case .saving: return AppLanguage.localize("Saving…")
+        case .saved: return AppLanguage.localize("Saved")
+        case .failed: return AppLanguage.localize("Save failed. Try again.")
         }
     }
 
@@ -81,10 +81,10 @@ private enum SaveState {
 
     var shortTitle: String {
         switch self {
-        case .ready: "保存"
-        case .saving: "保存中…"
-        case .saved: "已保存"
-        case .failed: "重试"
+        case .ready: return AppLanguage.localize("Save")
+        case .saving: return AppLanguage.localize("Saving…")
+        case .saved: return AppLanguage.localize("Saved")
+        case .failed: return AppLanguage.localize("Retry")
         }
     }
 }

@@ -13,9 +13,10 @@ struct SelectionReviewView: View {
             HStack(spacing: 8) {
                 Image(systemName: wasAutomaticallyOrdered ? "checkmark.circle.fill" : "hand.draw.fill")
                     .foregroundStyle(wasAutomaticallyOrdered ? Color.accentColor : .orange)
-                Text(wasAutomaticallyOrdered
-                     ? "已自动排序，请确认；长按右侧手柄可调整"
-                     : "未识别出完整顺序，请长按右侧手柄调整")
+                let statusText: LocalizedStringKey = wasAutomaticallyOrdered
+                    ? "Auto-sorted. Long-press the handle on the right to adjust."
+                    : "Couldn't detect the full order. Long-press the handle on the right to adjust."
+                Text(statusText)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -46,7 +47,7 @@ struct SelectionReviewView: View {
 
             Button(action: generate) {
                 Label(
-                    isProcessing ? "正在分析重叠区域…" : "生成长图",
+                    isProcessing ? "Analyzing overlapping areas…" : "Create Long Image",
                     systemImage: isProcessing ? "hourglass" : "rectangle.3.group"
                 )
                 .frame(maxWidth: .infinity)
@@ -58,11 +59,11 @@ struct SelectionReviewView: View {
             .padding(.vertical, 12)
             .background(.bar)
         }
-        .navigationTitle("已选择 \(images.count) 张")
+        .navigationTitle("\(images.count) Selected")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                Button("重新选择", role: .cancel, action: cancel)
+                Button("Choose Again", role: .cancel, action: cancel)
                     .disabled(isProcessing)
             }
         }
@@ -70,11 +71,11 @@ struct SelectionReviewView: View {
             NavigationStack {
                 ZoomableImageView(image: item.image)
                     .background(Color.black.ignoresSafeArea())
-                    .navigationTitle("截图 \(item.index + 1)")
+                    .navigationTitle("Screenshot \(item.index + 1)")
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button("完成") { preview = nil }
+                            Button("Done") { preview = nil }
                         }
                     }
             }
@@ -95,7 +96,7 @@ struct SelectionReviewView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 8))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("截图 \(index + 1)")
+                Text("Screenshot \(index + 1)")
                     .font(.subheadline.weight(.semibold))
                 Text("\(Int(image.size.width)) × \(Int(image.size.height))")
                     .font(.caption.monospacedDigit())
@@ -105,8 +106,8 @@ struct SelectionReviewView: View {
             Spacer()
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("第 \(index + 1) 张截图")
-        .accessibilityHint("轻点查看大图")
+        .accessibilityLabel("Screenshot \(index + 1)")
+        .accessibilityHint("Tap to view full size")
     }
 }
 

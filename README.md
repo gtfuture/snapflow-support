@@ -4,6 +4,12 @@ Snapflow 是一款本地处理的 iOS 长截图工具。
 
 产品设计见 [PRODUCT_DESIGN.md](PRODUCT_DESIGN.md)。
 
+## 发布信息
+
+- 客服邮箱：gtfuture@gmail.com
+- 隐私政策：待上线（上架 App Store 前必须提供 URL）
+- 支持设备：iPhone / iPad（iOS 18+）
+
 ## MVP 技术方案
 
 - SwiftUI

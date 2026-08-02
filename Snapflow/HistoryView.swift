@@ -12,9 +12,9 @@ struct HistoryView: View {
         Group {
             if store.items.isEmpty {
                 ContentUnavailableView(
-                    "还没有长图",
+                    "No Long Images Yet",
                     systemImage: "rectangle.3.group",
-                    description: Text("生成的长图会保存在这里。")
+                    description: Text("Long images you create will be saved here.")
                 )
             } else {
                 ScrollView {
@@ -39,7 +39,7 @@ struct HistoryView: View {
                                         .frame(width: 36, height: 36)
                                         .background(.regularMaterial, in: Circle())
                                 }
-                                .accessibilityLabel("更多操作")
+                                .accessibilityLabel("More Actions")
                                 .padding(8)
                             }
                         }
@@ -48,25 +48,25 @@ struct HistoryView: View {
                 }
             }
         }
-        .navigationTitle("最近生成")
+        .navigationTitle("Recent")
         .confirmationDialog(
-            "删除这张长图？",
+            "Delete this long image?",
             isPresented: Binding(
                 get: { pendingDeletion != nil },
                 set: { if !$0 { pendingDeletion = nil } }
             ),
             titleVisibility: .visible
         ) {
-            Button("删除", role: .destructive) {
+            Button("Delete", role: .destructive) {
                 if let item = pendingDeletion { store.delete(item) }
                 pendingDeletion = nil
             }
-            Button("取消", role: .cancel) { pendingDeletion = nil }
+            Button("Cancel", role: .cancel) { pendingDeletion = nil }
         }
     }
 
     private func deleteButton(for item: HistoryItem) -> some View {
-        Button("删除", systemImage: "trash", role: .destructive) {
+        Button("Delete", systemImage: "trash", role: .destructive) {
             pendingDeletion = item
         }
     }
@@ -104,7 +104,7 @@ struct HistoryView: View {
         if let image = store.image(for: item) {
             ResultView(image: image, showsStartOver: false) {}
         } else {
-            ContentUnavailableView("图片不存在", systemImage: "photo.badge.exclamationmark")
+            ContentUnavailableView("Image Not Found", systemImage: "photo.badge.exclamationmark")
         }
     }
 }
