@@ -1,0 +1,92 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A001 /* SnapflowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B001 /* SnapflowApp.swift */; };
+		A002 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B002 /* HomeView.swift */; };
+		A003 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B003 /* ResultView.swift */; };
+		A004 /* ImageStitcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B004 /* ImageStitcher.swift */; };
+		A005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B005 /* Assets.xcassets */; };
+		A008 /* SelectionReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B010 /* SelectionReviewView.swift */; };
+		A009 /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B011 /* HistoryStore.swift */; };
+		A010 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B012 /* HistoryView.swift */; };
+		A006 /* ImageStitcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B006 /* ImageStitcherTests.swift */; };
+		A007 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B007 /* XCTest.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C001 = {isa = PBXContainerItemProxy; containerPortal = D001 /* Project object */; proxyType = 1; remoteGlobalIDString = E001; remoteInfo = Snapflow; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B001 /* SnapflowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapflowApp.swift; sourceTree = "<group>"; };
+		B002 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		B003 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
+		B004 /* ImageStitcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStitcher.swift; sourceTree = "<group>"; };
+		B005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B006 /* ImageStitcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStitcherTests.swift; sourceTree = "<group>"; };
+		B007 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = System/Library/Frameworks/XCTest.framework; sourceTree = SDKROOT; };
+		B008 /* Snapflow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Snapflow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B009 /* SnapflowTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SnapflowTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B010 /* SelectionReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionReviewView.swift; sourceTree = "<group>"; };
+		B011 /* HistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
+		B012 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F001 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		F002 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A007 /* XCTest.framework in Frameworks */); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G001 = {isa = PBXGroup; children = (G002 /* Snapflow */, G003 /* SnapflowTests */, G004 /* Frameworks */, G005 /* Products */); sourceTree = "<group>"; };
+		G002 /* Snapflow */ = {isa = PBXGroup; path = Snapflow; sourceTree = "<group>"; children = (B001, B002, B010, B012, B011, B003, B004, B005); };
+		G003 /* SnapflowTests */ = {isa = PBXGroup; path = SnapflowTests; sourceTree = "<group>"; children = (B006); };
+		G004 /* Frameworks */ = {isa = PBXGroup; children = (B007); name = Frameworks; sourceTree = "<group>"; };
+		G005 /* Products */ = {isa = PBXGroup; children = (B008, B009); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E001 /* Snapflow */ = {isa = PBXNativeTarget; buildConfigurationList = H001; buildPhases = (S001, F001, R001); buildRules = (); dependencies = (); name = Snapflow; productName = Snapflow; productReference = B008; productType = "com.apple.product-type.application"; };
+		E002 /* SnapflowTests */ = {isa = PBXNativeTarget; buildConfigurationList = H002; buildPhases = (S002, F002, R002); buildRules = (); dependencies = (T001); name = SnapflowTests; productName = SnapflowTests; productReference = B009; productType = "com.apple.product-type.bundle.unit-test"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D001 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2660; LastUpgradeCheck = 2660; TargetAttributes = {E001 = {CreatedOnToolsVersion = 26.6;}; E002 = {CreatedOnToolsVersion = 26.6; TestTargetID = E001;};};}; buildConfigurationList = H003; compatibilityVersion = "Xcode 16.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = G001; productRefGroup = G005; projectDirPath = ""; projectRoot = ""; targets = (E001, E002); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		R001 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A005); runOnlyForDeploymentPostprocessing = 0; };
+		R002 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		S001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A001, A002, A008, A010, A009, A003, A004); runOnlyForDeploymentPostprocessing = 0; };
+		S002 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A006); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		T001 = {isa = PBXTargetDependency; target = E001; targetProxy = C001; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		I001 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Snapflow/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = Snapflow; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities"; INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "用于将生成的长截图保存到你的照片。"; IPHONEOS_DEPLOYMENT_TARGET = 18.0; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.snapflow.app; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+		I002 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Snapflow/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = Snapflow; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities"; INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "用于将生成的长截图保存到你的照片。"; IPHONEOS_DEPLOYMENT_TARGET = 18.0; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.snapflow.app; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; VALIDATE_PRODUCT = YES; }; name = Release; };
+		I003 = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 18.0; PRODUCT_BUNDLE_IDENTIFIER = com.snapflow.app.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 6.0; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Snapflow.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Snapflow"; }; name = Debug; };
+		I004 = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 18.0; PRODUCT_BUNDLE_IDENTIFIER = com.snapflow.app.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 6.0; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Snapflow.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Snapflow"; }; name = Release; };
+		I005 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; ENABLE_TESTABILITY = YES; GCC_C_LANGUAGE_STANDARD = gnu17; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";}; name = Debug; };
+		I006 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; GCC_C_LANGUAGE_STANDARD = gnu17; SDKROOT = iphoneos;}; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		H001 = {isa = XCConfigurationList; buildConfigurations = (I001, I002); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		H002 = {isa = XCConfigurationList; buildConfigurations = (I003, I004); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		H003 = {isa = XCConfigurationList; buildConfigurations = (I005, I006); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = D001 /* Project object */;
+}
