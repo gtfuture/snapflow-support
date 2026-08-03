@@ -7,12 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		00248EB8B0E7936EDBEE55C1 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244098D34017C44A6A9A7E53 /* NotificationManager.swift */; };
-		11CD05568425927BC8A365E4 /* BroadcastPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5C57C5753B17123833564A /* BroadcastPickerView.swift */; };
 		16A6BAB0A728449C5018BDC0 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 57CD69D7F1ABA4AB49CCBD9D /* AVFoundation.framework */; };
-		1F2A014E5554EADA6F885B1E /* FrameExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 700B012B1FD5633338911B47 /* FrameExtractor.swift */; };
 		3BF02AB15E35D6E00C73BB07 /* ScreenRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8277EFA0C3AED13289D71EB1 /* ScreenRecorder.swift */; };
-		3EFFEE1D6FCA3C5E5062929D /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D51A082D2AEA3A5BD7F753A8 /* AVFoundation.framework */; };
 		4846F3448A950BAF8D89E142 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9DFFC3744D496B3399426520 /* InfoPlist.strings */; };
 		6C623DFA5CBA73BECAD83541 /* ScreenshotFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E714AB271B297992C56BF03 /* ScreenshotFetcher.swift */; };
 		81287636941842B282069E32 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4A7E51AE24C8F352D4E5763C /* Localizable.xcstrings */; };
@@ -28,18 +24,14 @@
 		A008 /* SelectionReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B010 /* SelectionReviewView.swift */; };
 		A009 /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B011 /* HistoryStore.swift */; };
 		A010 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B012 /* HistoryView.swift */; };
-		A2721E40F7F03A6E29C1E6FB /* TrimTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F851A6A44BF59FF6CDDB6A9 /* TrimTimeline.swift */; };
 		A94A0CF7C6CABE788819D49D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F606BBE88A027929565DAD31 /* Foundation.framework */; };
 		AC33C5DB90F5975E1A806341 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858722C00CF1E6188512747E /* SessionStore.swift */; };
 		AF786E59B7CC39F0A7658E0A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3871F12B4D156C55B22C48C6 /* PrivacyInfo.xcprivacy */; };
 		B26DE85C5051731EBC441EE4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F606BBE88A027929565DAD31 /* Foundation.framework */; };
-		B907DA7E6B04445B6F215811 /* ScrollSessionReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DDF62E296963C867A9D663E /* ScrollSessionReader.swift */; };
 		BEC2681B0B8D67BCBF2C3199 /* ImageStitcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B004 /* ImageStitcher.swift */; };
 		C07152E34F9B6A9910206061 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AEB2CC87859EDE05742E171 /* AppLanguage.swift */; };
 		D411BD1D1F6918478A33733F /* SnapflowLocalizationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC35538FEE2C5DC3670B62BC /* SnapflowLocalizationUITests.swift */; };
 		D6DB1A351EEA69EA611B4E90 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F606BBE88A027929565DAD31 /* Foundation.framework */; };
-		DCAE95BE8A32BCA9470D26F6 /* ScreenCaptureExtension.appex in Embed ScreenCaptureExtension */ = {isa = PBXBuildFile; fileRef = 1E41693F4A6A100DCD47CF2E /* ScreenCaptureExtension.appex */; };
-		E8A87949C4A2E7ABED46076F /* TrimView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 412275CFF1675C8B4B1B80D7 /* TrimView.swift */; };
 		F0ADF6AB1F7505AE53EA68A0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8B83E1DE2B377B4ECD706CC4 /* PrivacyInfo.xcprivacy */; };
 		F33D05B6B7F1949372D242E6 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AEB2CC87859EDE05742E171 /* AppLanguage.swift */; };
 		F9F004CCB268195422B78D95 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61A308D2940175CB3E7EA870 /* SampleHandler.swift */; };
@@ -54,20 +46,6 @@
 			remoteInfo = Snapflow;
 		};
 /* End PBXContainerItemProxy section */
-
-/* Begin PBXCopyFilesBuildPhase section */
-		FCC48C6EE8BBE308B6D1F3F3 /* Embed ScreenCaptureExtension */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				DCAE95BE8A32BCA9470D26F6 /* ScreenCaptureExtension.appex in Embed ScreenCaptureExtension */,
-			);
-			name = "Embed ScreenCaptureExtension";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0E714AB271B297992C56BF03 /* ScreenshotFetcher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenshotFetcher.swift; sourceTree = "<group>"; };
@@ -135,7 +113,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3EFFEE1D6FCA3C5E5062929D /* AVFoundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -290,7 +267,6 @@
 				S001 /* Sources */,
 				F001 /* Frameworks */,
 				R001 /* Resources */,
-				FCC48C6EE8BBE308B6D1F3F3 /* Embed ScreenCaptureExtension */,
 			);
 			buildRules = (
 			);
@@ -465,12 +441,6 @@
 				A004 /* ImageStitcher.swift in Sources */,
 				6C623DFA5CBA73BECAD83541 /* ScreenshotFetcher.swift in Sources */,
 				C07152E34F9B6A9910206061 /* AppLanguage.swift in Sources */,
-				11CD05568425927BC8A365E4 /* BroadcastPickerView.swift in Sources */,
-				B907DA7E6B04445B6F215811 /* ScrollSessionReader.swift in Sources */,
-				1F2A014E5554EADA6F885B1E /* FrameExtractor.swift in Sources */,
-				E8A87949C4A2E7ABED46076F /* TrimView.swift in Sources */,
-				A2721E40F7F03A6E29C1E6FB /* TrimTimeline.swift in Sources */,
-				00248EB8B0E7936EDBEE55C1 /* NotificationManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -506,7 +476,7 @@
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -560,7 +530,7 @@
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -603,7 +573,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Snapflow/Snapflow.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
@@ -614,6 +583,8 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "用于将生成的长截图保存到你的照片。";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Snapflow 需要访问相册以读取截图并进行拼接。";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hanseas.snapflow;
@@ -621,7 +592,7 @@
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -630,7 +601,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Snapflow/Snapflow.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
@@ -641,6 +611,8 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "用于将生成的长截图保存到你的照片。";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Snapflow 需要访问相册以读取截图并进行拼接。";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hanseas.snapflow;
@@ -648,7 +620,7 @@
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;

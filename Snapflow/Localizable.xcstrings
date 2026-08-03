@@ -48,6 +48,7 @@
       }
     },
     "~%@ key frames" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -58,6 +59,7 @@
       }
     },
     "After starting, switch to apps like WeChat or Taobao and scroll normally. To stop, use Control Center or the red status bar, then return to auto-generate." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -79,6 +81,7 @@
       }
     },
     "Analyzing…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -154,6 +157,7 @@
       }
     },
     "Confirm and Analyze" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -241,6 +245,7 @@
       }
     },
     "Effective %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -495,6 +500,17 @@
         }
       }
     },
+    "Processed only on this device" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅在此设备上处理"
+          }
+        }
+      }
+    },
     "Processed only on this iPhone" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -562,6 +578,7 @@
       }
     },
     "Return to Snapflow after scrolling, then stop the recording here." : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -715,6 +732,7 @@
       }
     },
     "Start Recording" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -768,6 +786,7 @@
       }
     },
     "Stop Recording" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -789,6 +808,7 @@
       }
     },
     "Tap Start Recording, then confirm Snapflow in the system window" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {

@@ -1,17 +1,8 @@
-import CoreTransferable
 import PhotosUI
 import SwiftUI
-import UniformTypeIdentifiers
-
-private enum FeatureFlags {
-    /// ReplayKit scroll capture remains in development and is intentionally
-    /// hidden from the shipping UI until the end-to-end flow is reliable.
-    static let scrollCapture = false
-}
 
 struct HomeView: View {
     @Environment(\.scenePhase) private var scenePhase
-    @EnvironmentObject private var notificationDelegate: NotificationDelegate
     @AppStorage(AppLanguage.storedKey) private var languageRaw = AppLanguage.system.rawValue
     @StateObject private var historyStore = HistoryStore()
     @State private var selections: [PhotosPickerItem] = []
@@ -23,12 +14,6 @@ struct HomeView: View {
     @State private var errorMessage: String?
     @State private var burstImages: [UIImage] = []
     @State private var showBurstAlert = false
-    @StateObject private var scrollReader = ScrollSessionReader()
-    @State private var showScrollPicker = false
-    @State private var isScrollSessionActive = false
-    @State private var scrollMessage: String?
-    @State private var trimSession: TrimSession?
-    @State private var recordingSelection: PhotosPickerItem?
 
     @ViewBuilder
     private var mainContent: some View {
@@ -92,152 +77,8 @@ struct HomeView: View {
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
                 Task { await detectScreenshotBurst() }
-                if FeatureFlags.scrollCapture {
-                    refreshScrollSession()
-                }
             }
         }
-        .onChange(of: scrollReader.isComplete) { _, isComplete in
-            guard FeatureFlags.scrollCapture else { return }
-            updateScrollSessionPresentation()
-            if isComplete, trimSession == nil {
-                finishScrollSession()
-            }
-        }
-        .onChange(of: notificationDelegate.pendingSessionURL) { _, url in
-            guard FeatureFlags.scrollCapture else { return }
-            if let url, trimSession == nil {
-                scrollReader.startMonitoring()
-                trimSession = TrimSession(url: url)
-            }
-        }
-        .sheet(isPresented: $showScrollPicker) {
-            scrollPickerSheet
-        }
-        .sheet(item: $trimSession) { session in
-            trimSheet(session)
-        }
-        .alert("Scroll Capture", isPresented: Binding(
-            get: { scrollMessage != nil },
-            set: { if !$0 { scrollMessage = nil } }
-        )) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(scrollMessage ?? "")
-        }
-    }
-
-    private func trimSheet(_ session: TrimSession) -> some View {
-        TrimView(
-            movieURL: session.url,
-            onCancel: {
-                cleanUpTrimSession(session)
-                isScrollSessionActive = false
-            },
-            onComplete: { frames in
-                cleanUpTrimSession(session)
-                isScrollSessionActive = false
-                processCapturedFrames(frames)
-            }
-        )
-    }
-
-    private var scrollPickerSheet: some View {
-        NavigationStack {
-            VStack(spacing: 20) {
-                BroadcastPickerView(title: AppLanguage.localize("Start Recording"))
-                    .frame(width: 220, height: 56)
-                    .accessibilityLabel(Text("Start Recording"))
-
-                Text("Tap Start Recording, then confirm Snapflow in the system window")
-                    .font(.headline)
-                Text("After starting, switch to apps like WeChat or Taobao and scroll normally. To stop, use Control Center or the red status bar, then return to auto-generate.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-
-                Divider()
-
-                PhotosPicker(selection: $recordingSelection, matching: .videos) {
-                    Label("Choose Screen Recording", systemImage: "video")
-                }
-                .buttonStyle(.bordered)
-                .onChange(of: recordingSelection) { _, item in
-                    guard let item else { return }
-                    Task { await importRecording(item) }
-                }
-                Button("Cancel") { showScrollPicker = false }
-                    .buttonStyle(.bordered)
-            }
-            .padding(24)
-            .navigationTitle("Scroll Capture")
-            .navigationBarTitleDisplayMode(.inline)
-        }
-    }
-
-    @MainActor
-    private func importRecording(_ item: PhotosPickerItem) async {
-        isProcessing = true
-        defer {
-            isProcessing = false
-            recordingSelection = nil
-        }
-        do {
-            guard let movie = try await item.loadTransferable(type: ImportedMovie.self) else {
-                throw CocoaError(.fileReadUnknown)
-            }
-            showScrollPicker = false
-            trimSession = TrimSession(url: movie.url, deleteWhenFinished: true)
-        } catch {
-            scrollMessage = error.localizedDescription
-        }
-    }
-
-    private func cleanUpTrimSession(_ session: TrimSession) {
-        if session.deleteWhenFinished {
-            try? FileManager.default.removeItem(at: session.url)
-        } else {
-            scrollReader.discardSession()
-        }
-    }
-
-    private var scrollSessionCard: some View {
-        VStack(spacing: 12) {
-            HStack {
-                Label(
-                    scrollReader.isComplete ? "Capture Finished" : "Recording",
-                    systemImage: scrollReader.isComplete ? "checkmark.circle" : "record.circle"
-                )
-                    .font(.headline)
-                    .foregroundStyle(scrollReader.isComplete ? .green : .red)
-                Spacer()
-            }
-            if scrollReader.isComplete {
-                Button {
-                    if let url = scrollReader.movieURL {
-                        trimSession = TrimSession(url: url)
-                    }
-                } label: {
-                    Label("Trim Recording", systemImage: "scissors")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-            } else {
-                Text("Return to Snapflow after scrolling, then stop the recording here.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-
-                BroadcastPickerView(title: AppLanguage.localize("Stop Recording"))
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 52)
-                    .accessibilityLabel(Text("Stop Recording"))
-            }
-        }
-        .padding(16)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 16))
-        .padding(.top, 12)
     }
 
     private var languageMenu: some View {
@@ -335,26 +176,7 @@ struct HomeView: View {
             .disabled(isProcessing)
             .padding(.top, 12)
 
-            if FeatureFlags.scrollCapture {
-                if isScrollSessionActive {
-                    scrollSessionCard
-                } else {
-                    Button {
-                        showScrollPicker = true
-                        Task { await NotificationManager.requestAuthorization() }
-                    } label: {
-                        Label("Scroll Capture", systemImage: "record.circle")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 17)
-                            .foregroundStyle(.white)
-                            .background(Color.flowBlue, in: RoundedRectangle(cornerRadius: 16))
-                    }
-                    .padding(.top, 12)
-                }
-            }
-
-            Label("Processed only on this iPhone", systemImage: "lock.fill")
+            Label("Processed only on this device", systemImage: "lock.fill")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity)
@@ -504,90 +326,4 @@ struct HomeView: View {
         )
     }
 
-    private func refreshScrollSession() {
-        scrollReader.startMonitoring()
-        updateScrollSessionPresentation()
-        if scrollReader.isComplete, trimSession == nil {
-            finishScrollSession()
-        }
-    }
-
-    private func updateScrollSessionPresentation() {
-        isScrollSessionActive = scrollReader.movieURL != nil
-            || scrollReader.isComplete
-            || trimSession != nil
-    }
-
-    private func finishScrollSession() {
-        showScrollPicker = false
-        if scrollReader.sessionInfo?.status == "failed" {
-            let message = scrollReader.sessionInfo?.message
-                ?? AppLanguage.localize("The recording could not be finalized. Please try again.")
-            scrollReader.discardSession()
-            isScrollSessionActive = false
-            scrollMessage = message
-            return
-        }
-        guard let url = scrollReader.movieURL else {
-            scrollReader.discardSession()
-            isScrollSessionActive = false
-            scrollMessage = AppLanguage.localize("Not enough frames captured. Please try scrolling again.")
-            return
-        }
-        trimSession = TrimSession(url: url)
-    }
-
-    private func processCapturedFrames(_ frames: [UIImage]) {
-        guard frames.count >= 2 else {
-            scrollMessage = AppLanguage.localize("Not enough frames captured. Please try scrolling again.")
-            return
-        }
-        isProcessing = true
-        Task { @MainActor in
-            await Task.yield()
-            defer { isProcessing = false }
-            do {
-                let stitched = try autoreleasepool {
-                    try ImageStitcher.stitch(frames)
-                }
-                try finish(with: stitched)
-            } catch {
-                if let stitchError = error as? StitchError, case .noOverlap = stitchError {
-                    images = frames
-                    wasAutomaticallyOrdered = true
-                    scrollMessage = AppLanguage.localize(
-                        "Some captured frames need review before stitching."
-                    )
-                } else {
-                    errorMessage = error.localizedDescription
-                }
-            }
-        }
-    }
-}
-
-/// Identifiable wrapper for the recording to trim, enabling `.sheet(item:)`.
-struct TrimSession: Identifiable {
-    let url: URL
-    var deleteWhenFinished = false
-    var id: URL { url }
-}
-
-private struct ImportedMovie: Transferable {
-    let url: URL
-
-    static var transferRepresentation: some TransferRepresentation {
-        FileRepresentation(contentType: .movie) { movie in
-            SentTransferredFile(movie.url)
-        } importing: { received in
-            let fileExtension = received.file.pathExtension.isEmpty
-                ? "mov"
-                : received.file.pathExtension
-            let destination = FileManager.default.temporaryDirectory
-                .appendingPathComponent(UUID().uuidString)
-                .appendingPathExtension(fileExtension)
-            try FileManager.default.copyItem(at: received.file, to: destination)
-            return ImportedMovie(url: destination)
-        }
-    }
 }
