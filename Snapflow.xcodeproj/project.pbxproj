@@ -469,7 +469,7 @@
 				DEVELOPMENT_TEAM = 9SNJWU5852;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ShareExtension/Info.plist;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 gtfuture";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "2008 Gtfuture Inc.";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.hanseas.snapflow.share-extension";
@@ -493,7 +493,7 @@
 				DEVELOPMENT_TEAM = 9SNJWU5852;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ScreenCaptureExtension/Info.plist;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 gtfuture";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "2008 Gtfuture Inc.";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hanseas.snapflow.screencapture;
@@ -515,7 +515,7 @@
 				DEVELOPMENT_TEAM = 9SNJWU5852;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ShareExtension/Info.plist;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 gtfuture";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "2008 Gtfuture Inc.";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.hanseas.snapflow.share-extension";
@@ -538,7 +538,7 @@
 				DEVELOPMENT_TEAM = 9SNJWU5852;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ScreenCaptureExtension/Info.plist;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 gtfuture";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "2008 Gtfuture Inc.";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hanseas.snapflow.screencapture;
@@ -564,7 +564,7 @@
 				INFOPLIST_FILE = Snapflow/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Snapflow;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 gtfuture";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "2008 Gtfuture Inc.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "用于将生成的长截图保存到你的照片。";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Snapflow 需要访问相册以读取截图并进行拼接。";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -593,7 +593,7 @@
 				INFOPLIST_FILE = Snapflow/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Snapflow;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 gtfuture";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "2008 Gtfuture Inc.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "用于将生成的长截图保存到你的照片。";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Snapflow 需要访问相册以读取截图并进行拼接。";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
