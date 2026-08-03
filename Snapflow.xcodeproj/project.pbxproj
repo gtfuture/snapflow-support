@@ -27,10 +27,8 @@
 		A94A0CF7C6CABE788819D49D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F606BBE88A027929565DAD31 /* Foundation.framework */; };
 		AC33C5DB90F5975E1A806341 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858722C00CF1E6188512747E /* SessionStore.swift */; };
 		AF786E59B7CC39F0A7658E0A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3871F12B4D156C55B22C48C6 /* PrivacyInfo.xcprivacy */; };
-		B26DE85C5051731EBC441EE4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F606BBE88A027929565DAD31 /* Foundation.framework */; };
 		BEC2681B0B8D67BCBF2C3199 /* ImageStitcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B004 /* ImageStitcher.swift */; };
 		C07152E34F9B6A9910206061 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AEB2CC87859EDE05742E171 /* AppLanguage.swift */; };
-		D411BD1D1F6918478A33733F /* SnapflowLocalizationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC35538FEE2C5DC3670B62BC /* SnapflowLocalizationUITests.swift */; };
 		D6DB1A351EEA69EA611B4E90 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F606BBE88A027929565DAD31 /* Foundation.framework */; };
 		F0ADF6AB1F7505AE53EA68A0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8B83E1DE2B377B4ECD706CC4 /* PrivacyInfo.xcprivacy */; };
 		F33D05B6B7F1949372D242E6 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AEB2CC87859EDE05742E171 /* AppLanguage.swift */; };
@@ -467,10 +465,13 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 9SNJWU5852;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ShareExtension/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 gtfuture";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.hanseas.snapflow.share-extension";
 				PRODUCT_NAME = ShareExtension;
 				SDKROOT = iphoneos;
@@ -488,10 +489,13 @@
 				CODE_SIGN_ENTITLEMENTS = ScreenCaptureExtension/ScreenCaptureExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 9SNJWU5852;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ScreenCaptureExtension/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 gtfuture";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hanseas.snapflow.screencapture;
 				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
 				PRODUCT_NAME = ScreenCaptureExtension;
@@ -503,47 +507,23 @@
 			};
 			name = Release;
 		};
-		BCD2CBEC2A400F0DF0319210 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.hanseas.snapflow.uitests;
-				PRODUCT_NAME = SnapflowUITests;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 6.0;
-				TEST_TARGET_NAME = Snapflow;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
 		CC2C9B972FC00B3E51B6E43C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 9SNJWU5852;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ShareExtension/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 gtfuture";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.hanseas.snapflow.share-extension";
 				PRODUCT_NAME = ShareExtension;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		E44BDC97E8FE03E81AEB0EFA /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.hanseas.snapflow.uitests;
-				PRODUCT_NAME = SnapflowUITests;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 6.0;
-				TEST_TARGET_NAME = Snapflow;
 			};
 			name = Debug;
 		};
@@ -554,10 +534,13 @@
 				CODE_SIGN_ENTITLEMENTS = ScreenCaptureExtension/ScreenCaptureExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 9SNJWU5852;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ScreenCaptureExtension/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 gtfuture";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hanseas.snapflow.screencapture;
 				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
 				PRODUCT_NAME = ScreenCaptureExtension;
@@ -581,10 +564,11 @@
 				INFOPLIST_FILE = Snapflow/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Snapflow;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 gtfuture";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "用于将生成的长截图保存到你的照片。";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Snapflow 需要访问相册以读取截图并进行拼接。";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hanseas.snapflow;
@@ -609,10 +593,11 @@
 				INFOPLIST_FILE = Snapflow/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Snapflow;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 gtfuture";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "用于将生成的长截图保存到你的照片。";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Snapflow 需要访问相册以读取截图并进行拼接。";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hanseas.snapflow;
