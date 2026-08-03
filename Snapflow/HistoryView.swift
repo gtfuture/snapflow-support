@@ -88,7 +88,7 @@ struct HistoryView: View {
     private func historyCard(_ item: HistoryItem) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Group {
-                if let image = store.image(for: item) {
+                if let image = store.thumbnail(for: item) {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFill()

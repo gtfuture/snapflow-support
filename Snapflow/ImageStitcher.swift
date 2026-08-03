@@ -257,30 +257,40 @@ enum ImageStitcher {
         guard totalHeight > 0 else { throw StitchError.invalidSize }
         guard targetWidth * totalHeight <= maxOutputPixels else { throw StitchError.imageTooLarge }
 
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        format.opaque = true
-        let renderer = UIGraphicsImageRenderer(
-            size: CGSize(width: CGFloat(targetWidth), height: CGFloat(totalHeight)),
-            format: format
-        )
+        guard let context = CGContext(
+            data: nil,
+            width: targetWidth,
+            height: totalHeight,
+            bitsPerComponent: 8,
+            bytesPerRow: targetWidth * 4,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+        ) else { throw StitchError.imageTooLarge }
 
-        return renderer.image { context in
-            UIColor.white.setFill()
-            context.fill(CGRect(x: 0, y: 0, width: CGFloat(targetWidth), height: CGFloat(totalHeight)))
-            var y = 0
-            for i in 0..<count {
-                let image = normalized[i]
-                let drawHeight = drawHeights[i]
-                guard drawHeight > 0 else { continue }
-                let source = CGRect(x: 0, y: topTrims[i], width: image.width, height: drawHeight)
-                guard let cropped = image.cropping(to: source) else { continue }
-                UIImage(cgImage: cropped).draw(
-                    in: CGRect(x: 0, y: CGFloat(y), width: CGFloat(targetWidth), height: CGFloat(drawHeight))
+        context.setFillColor(UIColor.white.cgColor)
+        context.fill(CGRect(x: 0, y: 0, width: targetWidth, height: totalHeight))
+
+        var y = 0
+        for i in 0..<count {
+            let image = normalized[i]
+            let drawHeight = drawHeights[i]
+            guard drawHeight > 0 else { continue }
+            let source = CGRect(x: 0, y: topTrims[i], width: image.width, height: drawHeight)
+            guard let cropped = image.cropping(to: source) else { continue }
+            context.draw(
+                cropped,
+                in: CGRect(
+                    x: 0,
+                    y: totalHeight - y - drawHeight,
+                    width: targetWidth,
+                    height: drawHeight
                 )
-                y += drawHeight
-            }
+            )
+            y += drawHeight
         }
+
+        guard let output = context.makeImage() else { throw StitchError.exportFailed }
+        return UIImage(cgImage: output)
     }
 
     private static func normalize(_ images: [UIImage]) throws -> [CGImage] {

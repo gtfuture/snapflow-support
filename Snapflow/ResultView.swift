@@ -1,11 +1,15 @@
+import ImageIO
 import Photos
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct ResultView: View {
     let image: UIImage
     var showsStartOver = true
     let startOver: () -> Void
     @State private var saveState = SaveState.ready
+    @State private var sharePayload: SharePayload?
+    @State private var shareFailed = false
 
     var body: some View {
         ZoomableImageView(image: image)
@@ -17,10 +21,9 @@ struct ResultView: View {
                         .buttonStyle(.bordered)
                 }
 
-                ShareLink(
-                    item: ImageTransferable(image: image),
-                    preview: SharePreview("Snapflow Long Screenshot", image: Image(uiImage: image))
-                ) {
+                Button {
+                    prepareShare()
+                } label: {
                     Label("Share", systemImage: "square.and.arrow.up")
                 }
 
@@ -43,6 +46,28 @@ struct ResultView: View {
             }
         .navigationTitle("Long Image Preview")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $sharePayload) { payload in
+            ActivityView(image: payload.image) {
+                try? FileManager.default.removeItem(at: payload.fileURL)
+                sharePayload = nil
+            }
+        }
+        .alert("Share failed", isPresented: $shareFailed) {
+            Button("OK", role: .cancel) {}
+        }
+    }
+
+    @MainActor
+    private func prepareShare() {
+        do {
+            let url = try ShareImageExporter.write(image)
+            guard let compatibleImage = UIImage(contentsOfFile: url.path) else {
+                throw StitchError.exportFailed
+            }
+            sharePayload = SharePayload(image: compatibleImage, fileURL: url)
+        } catch {
+            shareFailed = true
+        }
     }
 
     @MainActor
@@ -109,14 +134,91 @@ private enum PhotoLibraryWriter {
     }
 }
 
-struct ImageTransferable: Transferable {
+private struct SharePayload: Identifiable {
+    let id = UUID()
     let image: UIImage
+    let fileURL: URL
+}
 
-    static var transferRepresentation: some TransferRepresentation {
-        DataRepresentation(exportedContentType: .png) { value in
-            guard let data = value.image.pngData() else { throw StitchError.exportFailed }
-            return data
+private struct ActivityView: UIViewControllerRepresentable {
+    let image: UIImage
+    let onComplete: () -> Void
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let controller = UIActivityViewController(activityItems: [image], applicationActivities: nil)
+        controller.completionWithItemsHandler = { _, _, _, _ in onComplete() }
+        return controller
+    }
+
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+enum ShareImageExporter {
+    // Third-party share extensions, especially WeChat, are less tolerant of extreme image
+    // dimensions than Photos. Keep the full-resolution history image and only bound its share copy.
+    private static let maximumSharedHeight = 8_000
+
+    static func write(_ image: UIImage, directory: URL = FileManager.default.temporaryDirectory) throws -> URL {
+        guard let source = image.cgImage else { throw StitchError.exportFailed }
+        let cgImage = try compatibleImage(from: source)
+
+        let url = directory.appendingPathComponent("Snapflow-\(UUID().uuidString).jpg")
+        guard let destination = CGImageDestinationCreateWithURL(
+            url as CFURL,
+            UTType.jpeg.identifier as CFString,
+            1,
+            nil
+        ) else { throw StitchError.exportFailed }
+
+        // Share extensions have a much smaller memory budget than the host app. Writing a JPEG file
+        // avoids materializing a second, very large PNG Data value while preserving all source pixels.
+        CGImageDestinationAddImage(destination, cgImage, [
+            kCGImageDestinationLossyCompressionQuality: 0.9
+        ] as CFDictionary)
+        guard CGImageDestinationFinalize(destination) else { throw StitchError.exportFailed }
+        return url
+    }
+
+    private static func compatibleImage(from source: CGImage) throws -> CGImage {
+        guard source.height > maximumSharedHeight else { return source }
+        let width = max(1, Int(
+            (Double(source.width) * Double(maximumSharedHeight) / Double(source.height)).rounded()
+        ))
+        guard let context = CGContext(
+            data: nil,
+            width: width,
+            height: maximumSharedHeight,
+            bitsPerComponent: 8,
+            bytesPerRow: width * 4,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+        ) else { throw StitchError.exportFailed }
+        // A single draw of a >16K source can still take the texture-backed path on device and
+        // produce a black result. Scale bounded source strips into the destination instead.
+        let sourceStripHeight = 8_000
+        let scale = Double(maximumSharedHeight) / Double(source.height)
+        var sourceY = 0
+        while sourceY < source.height {
+            let nextSourceY = min(source.height, sourceY + sourceStripHeight)
+            let stripHeight = nextSourceY - sourceY
+            guard let strip = source.cropping(to: CGRect(
+                x: 0,
+                y: sourceY,
+                width: source.width,
+                height: stripHeight
+            )) else { throw StitchError.exportFailed }
+            let destinationY = Int((Double(sourceY) * scale).rounded())
+            let nextDestinationY = Int((Double(nextSourceY) * scale).rounded())
+            context.draw(strip, in: CGRect(
+                x: 0,
+                y: maximumSharedHeight - nextDestinationY,
+                width: width,
+                height: nextDestinationY - destinationY
+            ))
+            sourceY = nextSourceY
         }
+        guard let output = context.makeImage() else { throw StitchError.exportFailed }
+        return output
     }
 }
 

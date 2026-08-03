@@ -558,11 +558,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = 9SNJWU5852;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Snapflow/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Snapflow;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "2008 Gtfuture Inc.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "用于将生成的长截图保存到你的照片。";
@@ -587,11 +588,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = 9SNJWU5852;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Snapflow/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Snapflow;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "2008 Gtfuture Inc.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "用于将生成的长截图保存到你的照片。";

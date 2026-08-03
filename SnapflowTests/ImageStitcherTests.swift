@@ -20,6 +20,51 @@ final class LocalizationTests: XCTestCase {
 }
 
 final class ImageStitcherTests: XCTestCase {
+    func testShareExporterBoundsTallImageForThirdPartyExtensions() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let image = solidImage(size: CGSize(width: 64, height: 15_156), color: .white)
+
+        let url = try ShareImageExporter.write(image, directory: directory)
+        let sharedImage = try XCTUnwrap(UIImage(contentsOfFile: url.path)?.cgImage)
+
+        XCTAssertEqual(url.pathExtension, "jpg")
+        XCTAssertEqual(sharedImage.width, 34)
+        XCTAssertEqual(sharedImage.height, 8_000)
+    }
+
+    func testShareExporterScalesImageBeyondCrossAppLimit() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let image = try ImageStitcher.concatenate([
+            solidImage(size: CGSize(width: 64, height: 10_000), color: .red),
+            solidImage(size: CGSize(width: 64, height: 10_000), color: .blue)
+        ])
+
+        let url = try ShareImageExporter.write(image, directory: directory)
+        let sharedImage = try XCTUnwrap(UIImage(contentsOfFile: url.path)?.cgImage)
+
+        XCTAssertEqual(sharedImage.width, 26)
+        XCTAssertEqual(sharedImage.height, 8_000)
+        XCTAssertGreaterThan(redComponent(of: sharedImage, x: 10, y: 10), 100)
+        XCTAssertGreaterThan(blueComponent(of: sharedImage, x: 10, y: 7_990), 100)
+    }
+
+    func testConcatenatesBeyondUIKitTextureHeightWithoutBlackOutput() throws {
+        let first = solidImage(size: CGSize(width: 64, height: 15_000), color: .red)
+        let second = solidImage(size: CGSize(width: 64, height: 15_000), color: .blue)
+
+        let result = try XCTUnwrap(ImageStitcher.concatenate([first, second]).cgImage)
+
+        XCTAssertEqual(result.height, 30_000)
+        XCTAssertGreaterThan(redComponent(of: result, x: 10, y: 10), 100)
+        XCTAssertGreaterThan(blueComponent(of: result, x: 10, y: 29_990), 100)
+    }
+
     func testStitchRejectsImagesWithoutSharedContent() throws {
         let first = solidImage(size: CGSize(width: 100, height: 200), color: .red)
         let second = solidImage(size: CGSize(width: 50, height: 150), color: .blue)
@@ -166,6 +211,30 @@ final class ImageStitcherTests: XCTestCase {
         format.scale = 1
         return format
     }
+
+    private func redComponent(of image: CGImage, x: Int, y: Int) -> UInt8 {
+        pixel(of: image, x: x, y: y)[0]
+    }
+
+    private func blueComponent(of image: CGImage, x: Int, y: Int) -> UInt8 {
+        pixel(of: image, x: x, y: y)[2]
+    }
+
+    private func pixel(of image: CGImage, x: Int, y: Int) -> [UInt8] {
+        var pixel = [UInt8](repeating: 0, count: 4)
+        let context = CGContext(
+            data: &pixel,
+            width: 1,
+            height: 1,
+            bitsPerComponent: 8,
+            bytesPerRow: 4,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        )!
+        context.translateBy(x: -CGFloat(x), y: -CGFloat(image.height - y - 1))
+        context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        return pixel
+    }
 }
 
 @MainActor
@@ -191,9 +260,69 @@ final class HistoryStoreTests: XCTestCase {
         XCTAssertEqual(item.width, 20)
         XCTAssertEqual(item.height, 40)
         XCTAssertNotNil(store.image(for: item))
+        XCTAssertNotNil(store.thumbnail(for: item))
 
         store.delete(item)
         XCTAssertTrue(store.items.isEmpty)
         XCTAssertNil(store.image(for: item))
+        XCTAssertNil(store.thumbnail(for: item))
+    }
+
+    func testFullWidthTallImageCanBeDecodedAndPreviewed() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = HistoryStore(directory: directory)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let image = UIGraphicsImageRenderer(
+            size: CGSize(width: 1_290, height: 15_156),
+            format: format
+        ).image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 1_290, height: 15_156))
+            UIColor.systemBlue.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 1_290, height: 200))
+            UIColor.systemRed.setFill()
+            context.fill(CGRect(x: 0, y: 14_956, width: 1_290, height: 200))
+        }
+
+        try store.add(image)
+
+        let item = try XCTUnwrap(store.items.first)
+        let decoded = try XCTUnwrap(store.image(for: item)?.cgImage)
+        let thumbnail = try XCTUnwrap(store.thumbnail(for: item)?.cgImage)
+        XCTAssertEqual(decoded.width, 1_290)
+        XCTAssertEqual(decoded.height, 15_156)
+        XCTAssertGreaterThan(blueComponent(of: decoded, x: 10, y: 10), 100)
+        XCTAssertGreaterThan(redComponent(of: decoded, x: 10, y: 15_100), 100)
+        XCTAssertEqual(thumbnail.width, 360)
+        XCTAssertEqual(thumbnail.height, 450)
+    }
+
+    private func redComponent(of image: CGImage, x: Int, y: Int) -> UInt8 {
+        pixel(of: image, x: x, y: y)[0]
+    }
+
+    private func blueComponent(of image: CGImage, x: Int, y: Int) -> UInt8 {
+        pixel(of: image, x: x, y: y)[2]
+    }
+
+    private func pixel(of image: CGImage, x: Int, y: Int) -> [UInt8] {
+        var pixel = [UInt8](repeating: 0, count: 4)
+        let colorSpace = CGColorSpaceCreateDeviceRGB()
+        let context = CGContext(
+            data: &pixel,
+            width: 1,
+            height: 1,
+            bitsPerComponent: 8,
+            bytesPerRow: 4,
+            space: colorSpace,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        )!
+        context.translateBy(x: -CGFloat(x), y: -CGFloat(image.height - y - 1))
+        context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        return pixel
     }
 }
